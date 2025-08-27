@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  fast-api-templete-workspace:
+    image: fast-api-templete-workspace:latest
+    container_name: fast-api-templete-test
+    network_mode: host
+    ports:
+      - "28200:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"] #사용 GPU 인덱스
+              capabilities: [gpu]
+    volumes:
+      - ./:/app/
+    logging:
+      options:
+        max-size: 10m
